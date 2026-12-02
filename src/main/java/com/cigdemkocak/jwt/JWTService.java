@@ -4,6 +4,7 @@ import java.security.Key;
 import java.util.Date;
 import java.util.function.Function;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,9 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JWTService {
-	public static final String SECRET_KEY = "dDJK/zcb6IQ1Xn0x/4XkGsVI9BoL/TKT+gC3aXW6/0o=";
+    @Value("${jwt.secret}")
+    private String secretKey;
+	//public static final String SECRET_KEY = "dDJK/zcb6IQ1Xn0x/4XkGsVI9BoL/TKT+gC3aXW6/0o=";
 	
 	//generateToken ile kullanıcı bilgilerini token içine koyup, secret key ile imzalıyoruz
 	public String generateToken(UserDetails userDetails) {
@@ -51,7 +54,7 @@ public class JWTService {
 	
 	
 	public Key getKey() {
-		byte[] bytes = Decoders.BASE64.decode(SECRET_KEY);
+		byte[] bytes = Decoders.BASE64.decode(secretKey);
 		return Keys.hmacShaKeyFor(bytes);
 	}
 }

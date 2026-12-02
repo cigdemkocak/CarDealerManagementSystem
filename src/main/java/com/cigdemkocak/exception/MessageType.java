@@ -14,7 +14,9 @@ public enum MessageType {
 	CURRENCY_RATES_IS_OCCURED("1010","döviz kuru alınamadı"),
 	CUSTOMER_AMOUNT_IS_NOT_ENOUGH("1011","müşterinin parası yeterli değildir"),
 	CAR_STATUS_IS_ALREADY_SALED("1012", "araba satılmış göründüğü için satılamaz"),
+	USERNAME_ALREADY_EXISTS("1013", "kullanıcı zaten mevcut"),
 	GENERAL_EXCEPTION("9999", "Genel bir hata oluştu");
+	
 	
 	private String code;
 	

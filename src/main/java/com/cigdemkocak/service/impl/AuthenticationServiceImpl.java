@@ -63,6 +63,10 @@ public class AuthenticationServiceImpl implements IAuthenticationService{
 	
 	@Override
 	public DtoUser register(AuthRequest input) {
+		if (userRepository.existsByUsername(input.getUsername())) {
+			throw new BaseException(new ErrorMessage(MessageType.USERNAME_ALREADY_EXISTS, input.getUsername()));
+		}
+		
 		DtoUser dtoUser = new DtoUser();
 		User savedUser =  userRepository.save(createUser(input));
 		BeanUtils.copyProperties(savedUser, dtoUser);
