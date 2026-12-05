@@ -1,38 +1,47 @@
    # Car Dealer Management System
    [![Car Dealer CI](https://github.com/cigdemkocak/CarDealerManagementSystem/actions/workflows/carDealerCi.yml/badge.svg)](https://github.com/cigdemkocak/CarDealerManagementSystem/actions/workflows/carDealerCi.yml)
-
+   
 A RESTful API built with Spring Boot for managing car dealer operations including user authentication, car sales, and real-time currency conversion.
 
 ---
 
 ## 🛠️ Technologies Used
 
-- **Java 17**
-- **Spring Boot 3.5.13**
-- **Spring Security 6** — JWT-based authentication
-- **Spring Data JPA** — Database operations
-- **PostgreSQL** — Relational database
-- **Docker & Docker Compose** — Containerization
-- **GitHub Actions** — CI pipeline that builds the project and runs all tests on every push
-- **JWT (jjwt 0.11.5)** — Token generation and validation
-- **Lombok** — Boilerplate reduction
-- **Validation** — Request validation
-- **Postman** — API testing
-- **Testcontainers** — Integration tests against a real PostgreSQL container
-- **Swagger / OpenAPI (springdoc-openapi)** — Interactive API documentation with JWT authorization support
+**Backend**
+- Java 17, Spring Boot 3.5.13
+- Spring Security 6 with JWT (jjwt 0.11.5)
+- Spring Data JPA, Bean Validation, Lombok
+
+**Database**
+- PostgreSQL 15
+
+**DevOps & Cloud**
+- Docker & Docker Compose
+- GitHub Actions (CI: builds the project and runs all tests on every push)
+- AWS EC2 (Amazon Linux 2023)
+
+**Testing**
+- JUnit 5, Mockito, `@WebMvcTest`
+- Testcontainers (integration tests against a real PostgreSQL container)
+
+**API Documentation & Tools**
+- Swagger / OpenAPI (springdoc-openapi)
+- Postman
 
 ---
 
 ## ⚙️ Architecture & Features
 
-- **CI/CD Pipeline** — Automated build and test execution (including Testcontainers integration tests) on every push and pull request using GitHub Actions
+- **CI Pipeline** — Automated build and test execution (including Testcontainers integration tests) on every push and pull request using GitHub Actions
 - **Exception Architecture** — Global exception handling with custom error messages
-- **JWT Security** — `JWTService` for token generation/validation, `JWTAuthenticationFilter` for request filtering, `AuthEntryPoint` for unauthorized access handling
-- **Authentication** — Register, login and refresh token flows
+- **JWT Security** — `JWTService` for token generation/validation, `JWTAuthenticationFilter` for request filtering, `AuthEntryPoint` for unauthorized access handling, stateless sessions
+- **Authentication** — Register, login and refresh token flows; passwords hashed with BCrypt, refresh tokens stored server-side
+- **Duplicate Prevention** — Usernames are unique (enforced at service and database level)
 - **Currency Integration** — Real-time exchange rate fetching from the Central Bank of Turkey (TCMB)
 - **Car Sales** — Full car purchase flow with USD currency conversion
 - **Testing** — Web-layer tests with JUnit 5 and Mockito, plus end-to-end integration tests with Testcontainers
-- **API Documentation** — Interactive Swagger UI with built-in JWT "Authorize" support, so protected endpoints can be tested directly from the browser
+- **API Documentation** — Interactive Swagger UI with built-in JWT "Authorize" support
+- **Deployment** — Containerized with Docker Compose and deployed on AWS EC2
 
 ---
 ## 🧪 Testing
@@ -77,7 +86,7 @@ Each response is checked field by field against the request (e.g. names, IBAN, a
 
 **Requirements:** Docker must be running, because Testcontainers starts the PostgreSQL container automatically. The tests do not use the database from `docker-compose.yml` or your local PostgreSQL.
 
-### Technologies
+### Test tooling
 
 - JUnit 5
 - Mockito (`@MockitoBean`)
@@ -110,6 +119,21 @@ Once the application is running, the interactive API documentation is available 
 3. Log in with `POST /authenticate` and copy the `accessToken` value from the `payload` object in the response
 4. Click the **Authorize** button (top right) and paste the token (without the `Bearer` prefix)
 5. Now you can call any protected endpoint directly from the UI
+
+## 🌐 Live Demo
+
+- **Swagger UI:** http://13.53.50.98:8080/swagger-ui/index.html
+
+> The demo runs on a personal AWS learning account and may be offline at times. Feel free to contact me for a live walkthrough.
+
+## ☁️ Deployment (AWS EC2)
+
+The application is deployed on a single AWS EC2 instance (Amazon Linux 2023) with Docker Compose running the Spring Boot app and PostgreSQL.
+
+- Secrets (database password, JWT secret) are injected through a `.env` file that is excluded from Git
+- PostgreSQL is not exposed to the internet, it is only reachable inside the Docker network
+- The application container runs as a non-root user
+- Security group allows SSH only from a single IP address
 
 ## 📌 API Endpoints
 
@@ -222,12 +246,12 @@ Make sure you have [Docker](https://www.docker.com/) and Docker Compose installe
    ```
 ### Option 2: Running Locally (Manual)
 
-### Prerequisites
+####  Prerequisites
 - Java 17+
 - PostgreSQL
 - Maven
 
-### Installation
+####  Installation
 
 1. Clone the repository (same as above).
 2. Create a PostgreSQL database and set the connection details as environment variables:
