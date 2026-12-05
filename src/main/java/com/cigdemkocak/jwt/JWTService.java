@@ -18,7 +18,6 @@ import io.jsonwebtoken.security.Keys;
 public class JWTService {
     @Value("${jwt.secret}")
     private String secretKey;
-	//public static final String SECRET_KEY = "dDJK/zcb6IQ1Xn0x/4XkGsVI9BoL/TKT+gC3aXW6/0o=";
 	
 	//generateToken ile kullanıcı bilgilerini token içine koyup, secret key ile imzalıyoruz
 	public String generateToken(UserDetails userDetails) {
