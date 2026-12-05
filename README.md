@@ -185,20 +185,41 @@ Once the application is running, the interactive API documentation is available 
 ### Option 1: Running with Docker (Recommended)
 
 Make sure you have [Docker](https://www.docker.com/) and Docker Compose installed on your machine.
+
 1. Clone the repository:
- ```bash
- git clone https://github.com/cigdemkocak/CarDealerManagementSystem.git
- cd CarDealerManagementSystem
-``` 
-2. Build and run the application using Docker Compose:
-```bash
- docker compose up -d --build
-```
-3. The application will be up and running at http://localhost:8080 (Swagger UI: http://localhost:8080/swagger-ui/index.html), and PostgreSQL will run on port 5432.
-4. To stop the containers:
-```bash
- docker compose down
-```
+
+   ```bash
+   git clone https://github.com/cigdemkocak/CarDealerManagementSystem.git
+   cd CarDealerManagementSystem
+   ```
+
+2. Create your environment file from the example and set your own values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Then edit `.env` and set a strong `POSTGRES_PASSWORD` and a `JWT_SECRET`. You can generate a secret with:
+
+   ```bash
+   openssl rand -base64 48
+   ```
+
+   > The `.env` file contains secrets and is excluded from Git. Never commit it.
+
+3. Build and run the application using Docker Compose:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. The application will be up and running at http://localhost:8080 (Swagger UI: http://localhost:8080/swagger-ui/index.html). PostgreSQL is only reachable inside the Docker network and is not exposed on the host.
+
+5. To stop the containers:
+
+   ```bash
+   docker compose down
+   ```
 ### Option 2: Running Locally (Manual)
 
 ### Prerequisites
@@ -208,23 +229,21 @@ Make sure you have [Docker](https://www.docker.com/) and Docker Compose installe
 
 ### Installation
 
-1. Clone the repository:
-```bash
-git clone https://github.com/cigdemkocak/CarDealerManagementSystem.git
-```
+1. Clone the repository (same as above).
+2. Create a PostgreSQL database and set the connection details as environment variables:
 
-2. Configure `application.properties`:
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/your_db
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-spring.jpa.hibernate.ddl-auto=update
-```
+   ```bash
+   export DB_URL=jdbc:postgresql://localhost:5432/your_db
+   export DB_USERNAME=your_username
+   export DB_PASSWORD=your_password
+   ```
 
+   On Windows (PowerShell) use `$env:DB_URL="..."` instead of `export`.
 3. Run the application:
-```bash
-mvn spring-boot:run
-```
 
-4. Test with Swagger UI at http://localhost:8080/swagger-ui/index.html or with Postman at http://localhost:8080
+   ```bash
+   mvn spring-boot:run
+   ```
+
+4. Open Swagger UI at http://localhost:8080/swagger-ui/index.html or test with Postman.
 
