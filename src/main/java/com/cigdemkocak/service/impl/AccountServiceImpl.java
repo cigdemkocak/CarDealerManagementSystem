@@ -32,5 +32,7 @@ public class AccountServiceImpl implements IAccountService{
 		BeanUtils.copyProperties(savedAccount, dtoAccount);
 		return dtoAccount;
 	}
+	
+	//EC2 CD TEST YORUM SATIRI
 
 }
