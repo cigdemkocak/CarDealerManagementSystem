@@ -124,7 +124,7 @@ Once the application is running, the interactive API documentation is available 
 
 - **Swagger UI:** http://13.53.50.98:8080/swagger-ui/index.html
 
-> The demo runs on a personal AWS learning account and may be offline at times. Feel free to contact me for a live walkthrough.
+> **Note:** The demo runs on a personal AWS learning account and may be offline at times. It is served over plain HTTP (no TLS), so please **do not enter real passwords or personal data**. Use throwaway credentials when registering a test user. Feel free to contact me for a live walkthrough.
 
 ## ☁️ Deployment (AWS EC2)
 
