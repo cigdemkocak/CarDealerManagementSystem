@@ -17,8 +17,8 @@ A RESTful API built with Spring Boot for managing car dealer operations includin
 
 **DevOps & Cloud**
 - Docker & Docker Compose
-- GitHub Actions (CI: builds the project and runs all tests on every push)
-- AWS EC2 (Amazon Linux 2023)
+- GitHub Actions (CI: build + all tests; CD: automated deploy to EC2 with health check and automatic rollback)
+- AWS EC2 (Amazon Linux 2023) with an Elastic IP
 
 **Testing**
 - JUnit 5, Mockito, `@WebMvcTest`
@@ -32,7 +32,7 @@ A RESTful API built with Spring Boot for managing car dealer operations includin
 
 ## ⚙️ Architecture & Features
 
-- **CI Pipeline** — Automated build and test execution (including Testcontainers integration tests) on every push and pull request using GitHub Actions
+- **CI/CD Pipeline** — Every push to `main` builds the project and runs all tests (including Testcontainers integration tests). If they pass, the exact tested commit is deployed to EC2 automatically. Pull requests only run the CI part.
 - **Exception Architecture** — Global exception handling with custom error messages
 - **JWT Security** — `JWTService` for token generation/validation, `JWTAuthenticationFilter` for request filtering, `AuthEntryPoint` for unauthorized access handling, stateless sessions
 - **Authentication** — Register, login and refresh token flows; passwords hashed with BCrypt, refresh tokens stored server-side
@@ -41,7 +41,7 @@ A RESTful API built with Spring Boot for managing car dealer operations includin
 - **Car Sales** — Full car purchase flow with USD currency conversion
 - **Testing** — Web-layer tests with JUnit 5 and Mockito, plus end-to-end integration tests with Testcontainers
 - **API Documentation** — Interactive Swagger UI with built-in JWT "Authorize" support
-- **Deployment** — Containerized with Docker Compose and deployed on AWS EC2
+- **Deployment** — Containerized with Docker Compose and deployed on AWS EC2 with a health check and automatic rollback
 
 ---
 ## 🧪 Testing
@@ -122,7 +122,7 @@ Once the application is running, the interactive API documentation is available 
 
 ## 🌐 Live Demo
 
-- **Swagger UI:** http://13.53.50.98:8080/swagger-ui/index.html
+- **Swagger UI:** http://16.16.235.224:8080/swagger-ui/index.html
 
 > **Note:** The demo runs on a personal AWS learning account and may be offline at times. It is served over plain HTTP (no TLS), so please **do not enter real passwords or personal data**. Use throwaway credentials when registering a test user. Feel free to contact me for a live walkthrough.
 
