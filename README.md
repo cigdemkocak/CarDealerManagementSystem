@@ -128,12 +128,38 @@ Once the application is running, the interactive API documentation is available 
 
 ## ☁️ Deployment (AWS EC2)
 
-The application is deployed on a single AWS EC2 instance (Amazon Linux 2023) with Docker Compose running the Spring Boot app and PostgreSQL.
+The application runs on a single AWS EC2 instance (Amazon Linux 2023) with Docker Compose running the Spring Boot app and PostgreSQL.
 
-- Secrets (database password, JWT secret) are injected through a `.env` file that is excluded from Git
+### CI/CD flow
+
+```mermaid
+flowchart LR
+    A[Push to main] --> B[Build and Test<br/>mvn verify + Testcontainers]
+    B -->|tests pass| C[Deploy job<br/>SSH to EC2]
+    B -->|tests fail| X[Stop: nothing is deployed]
+    C --> D[git reset to tested commit<br/>docker compose up -d --build]
+    D --> E{Health check<br/>within 150s}
+    E -->|healthy| F[Deploy succeeded]
+    E -->|unhealthy| G[Roll back to previous commit]
+    G --> H[Job fails, previous version keeps running]
+```
+
+- The deploy job runs only on pushes to `main` and only after the test job succeeds (`needs: build`). Pull requests, including forks, never reach the deploy step or the secrets.
+- The exact commit SHA that passed CI is deployed. Concurrent deploys are queued, not run in parallel.
+- After the containers are rebuilt, the server checks that the app answers over HTTP. If it does not, the previous commit is rebuilt automatically and the job is marked as failed.
+- The rollback was verified by pushing a deliberately broken datasource configuration: tests stayed green, the deploy failed the health check, and the previous version was restored automatically.
+- The database container and its volume are never recreated by a deploy. Note that rollback restores code only, not database schema changes.
+- The deploy logic lives in [`scripts/deploy.sh`](scripts/deploy.sh) (health check and rollback).
+
+### Security notes
+
+- Secrets (database password, JWT secret) are injected through a `.env` file on the server that is excluded from Git
+- GitHub Actions uses a dedicated, passwordless deploy key (separate from my admin key), stored as a GitHub secret
+- The server host key is pinned (`StrictHostKeyChecking=yes` with a stored `known_hosts` entry)
+- SSH is key-only (password authentication is disabled). Port 22 is open to the internet because GitHub-hosted runner IPs are not fixed
 - PostgreSQL is not exposed to the internet, it is only reachable inside the Docker network
 - The application container runs as a non-root user
-- Security group allows SSH only from a single IP address
+- The instance has an Elastic IP, so the address survives stop/start
 
 ## 📌 API Endpoints
 
